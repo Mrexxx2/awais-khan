@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,113 +6,209 @@
 <title>Nexora Exchange</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101318;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#191e27;border-bottom:1px solid #303744}
-.logo{font-size:25px;font-weight:bold;color:#f0b90b}
-nav{display:flex;gap:9px;overflow:auto;padding:15px}
-button{background:#f0b90b;border:0;padding:12px 16px;border-radius:7px;font-weight:bold;cursor:pointer}
-nav button{white-space:nowrap}
-main{padding:16px;max-width:850px;margin:auto}
-.card{background:#191e27;padding:18px;border-radius:12px;margin-bottom:15px}
-.balance{font-size:30px;color:#f0b90b;font-weight:bold}
-.muted{color:#9aa4b2}
-.market{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #303744}
-.green{color:#16c784}
-input{padding:12px;width:100%;margin:8px 0;background:#101318;color:white;border:1px solid #444;border-radius:7px}
-footer{text-align:center;color:#9aa4b2;padding:25px}
+body{margin:0;background:#0b1120;color:#eef2ff;font-family:Arial,sans-serif}
+header{padding:20px;background:#111b2e;border-bottom:1px solid #26334b}
+.logo{font-size:23px;font-weight:bold;color:#36d399}
+header p{color:#94a3b8;font-size:12px;margin-bottom:0}
+.container{padding:16px;max-width:1000px;margin:auto}
+.balance{background:linear-gradient(120deg,#142b43,#173e48);padding:22px;border-radius:14px;margin-bottom:18px}
+.balance small,.muted{color:#9caec3}
+.amount{font-size:32px;font-weight:bold;margin:10px 0}
+.profit{color:#36d399;font-size:14px}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tabs button{flex:1;min-width:80px;background:#172238;color:#dbeafe;border:1px solid #30415c;padding:12px;border-radius:9px}
+.tabs button.active{background:#167b65;border-color:#36d399}
+.panel{background:#111b2e;border:1px solid #25334b;border-radius:13px;padding:16px;margin-bottom:16px}
+h3{margin-top:0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:13px 6px;border-bottom:1px solid #26334b;font-size:13px}
+th{color:#94a3b8}
+tr.selected{background:#18334a}
+.price{font-weight:bold}
+.green{color:#36d399}
+.red{color:#fb7185}
+button{cursor:pointer}
+.trade-buttons{display:flex;gap:10px;margin-top:15px}
+.trade-buttons button{flex:1;padding:14px;border:0;border-radius:9px;color:white;font-size:15px;font-weight:bold}
+.buy{background:#0d9b70}
+.sell{background:#dc4964}
+input{width:100%;padding:13px;background:#0b1120;color:white;border:1px solid #34445f;border-radius:8px;margin:9px 0}
+.secondary{background:#24334b;color:white;border:0;padding:11px;border-radius:8px}
+footer{text-align:center;padding:22px;color:#75849b;font-size:12px}
+@media(max-width:500px){td,th{font-size:11px;padding:11px 3px}.amount{font-size:27px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">NEXORA EXCHANGE</div>
-<div class="muted">Your demo trading platform</div>
+ <div class="logo">NEXORA EXCHANGE</div>
+ <p>Crypto · Forex · Stocks | Demo Trading</p>
 </header>
-<nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('markets')">Markets</button>
-<button onclick="show('trade')">Trade</button>
-<button onclick="show('wallet')">Wallet</button>
-</nav>
-<main>
-<section id="home">
-<div class="card">
-<p class="muted">Demo Account Balance</p>
-<div class="balance" id="balance">$10,000.00</div>
-<p class="muted">Virtual funds only</p>
-</div>
-<div class="card">
-<h3>Popular Markets</h3>
-<div id="popular"></div>
-</div>
-</section>
-<section id="markets" hidden>
-<div class="card"><h2>Markets</h2><div id="allmarkets"></div></div>
-</section>
-<section id="trade" hidden>
-<div class="card">
-<h2>Demo Trading</h2>
-<select id="coin">
-<option value="BTC">BTC / USDT</option>
-<option value="ETH">ETH / USDT</option>
-<option value="GOLD">Gold / USD</option>
-<option value="OIL">Oil / USD</option>
-</select>
-<input id="amount" type="number" placeholder="Enter demo amount">
-<button onclick="trade('buy')">Buy</button>
-<button onclick="trade('sell')">Sell</button>
-<p id="message" class="muted">Demo trading only</p>
-</div>
-</section>
-<section id="wallet" hidden>
-<div class="card">
-<h2>Demo Account Management</h2>
-<p>Balance: <b id="walletbalance">$10,000.00</b></p>
-<input id="funds" type="number" placeholder="Enter amount">
-<button onclick="changeFunds(1)">Add funds</button>
-<button onclick="changeFunds(-1)">Remove funds</button>
-<button onclick="resetFunds()">Reset to $10,000</button>
-<p class="muted">Virtual funds only. No real deposits or withdrawals.</p>
-</div>
-</section>
+
+<main class="container">
+ <section class="balance">
+  <small>DEMO ACCOUNT BALANCE</small>
+  <div class="amount" id="balance">$10,000.00</div>
+  <div class="profit">Virtual money only · Practice trading</div>
+ </section>
+
+ <div class="tabs">
+  <button class="active" onclick="showMarket('Crypto',this)">Crypto</button>
+  <button onclick="showMarket('Forex',this)">Forex</button>
+  <button onclick="showMarket('Stocks',this)">Stocks</button>
+ </div>
+
+ <section class="panel">
+  <h3 id="marketTitle">Crypto Market</h3>
+  <table>
+   <thead><tr><th>Asset</th><th>Price</th><th>Change</th></tr></thead>
+   <tbody id="marketRows"></tbody>
+  </table>
+ </section>
+
+ <section class="panel">
+  <h3>Place Demo Trade</h3>
+  <div class="muted">Selected asset: <strong id="selected">Bitcoin (BTC)</strong></div>
+  <p class="muted">Price: <strong id="tradePrice">$67,000.00</strong></p>
+  <label for="quantity">Quantity</label>
+  <input id="quantity" type="number" min="0.000001" step="any" value="0.01">
+  <div class="muted" id="tradeValue">Trade value: $670.00</div>
+  <div class="trade-buttons">
+   <button class="buy" onclick="trade('buy')">BUY</button>
+   <button class="sell" onclick="trade('sell')">SELL</button>
+  </div>
+  <p class="muted" id="message">Select an asset to start practicing.</p>
+ </section>
+
+ <section class="panel">
+  <h3>Open Demo Positions</h3>
+  <div id="positions" class="muted">No open trades yet.</div>
+ </section>
+
+ <section class="panel">
+  <h3>Trading History</h3>
+  <div id="history" class="muted">No trades yet.</div>
+ </section>
+
+ <button class="secondary" onclick="resetAccount()">Reset Demo Account</button>
 </main>
-<footer>© Nexora Exchange — Demo platform only. Not a real exchange.</footer>
+
+<footer>
+Nexora Exchange · Educational demo platform<br>
+No real money or live orders are involved.
+</footer>
+
 <script>
+const markets={
+ Crypto:[
+  {name:"Bitcoin",symbol:"BTC/USDT",price:67000,change:"+2.4%"},
+  {name:"Ethereum",symbol:"ETH/USDT",price:3500,change:"+1.8%"},
+  {name:"Solana",symbol:"SOL/USDT",price:145,change:"-0.8%"},
+  {name:"BNB",symbol:"BNB/USDT",price:590,change:"+1.2%"}
+ ],
+ Forex:[
+  {name:"EUR/USD",symbol:"EUR/USD",price:1.0850,change:"+0.3%"},
+  {name:"GBP/USD",symbol:"GBP/USD",price:1.2700,change:"-0.2%"},
+  {name:"USD/JPY",symbol:"USD/JPY",price:150.20,change:"+0.4%"}
+ ],
+ Stocks:[
+  {name:"Apple",symbol:"AAPL",price:190,change:"+1.1%"},
+  {name:"Microsoft",symbol:"MSFT",price:420,change:"+0.6%"},
+  {name:"Tesla",symbol:"TSLA",price:175,change:"-1.4%"}
+ ]
+};
+
 let balance=10000;
-const markets=[
-["BTC","Bitcoin","Sample price: $90,000"],
-["ETH","Ethereum","Sample price: $3,000"],
-["USDT","Tether","Sample price: $1"],
-["GOLD","Gold","Sample price: $4,000"],
-["SILVER","Silver","Sample price: $50"],
-["OIL","Crude Oil","Sample price: $60"],
-["EUR/USD","Euro / US Dollar","Sample price: 1.16"],
-["GBP/USD","British Pound / US Dollar","Sample price: 1.33"]
-];
+let positions=[];
+let history=[];
+let category="Crypto";
+let selected=markets.Crypto[0];
+
+function money(n){
+ return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
 function render(){
-document.getElementById("balance").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2});
-document.getElementById("walletbalance").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2});
-let html=markets.map(m=>`<div class="market"><b>${m[0]} · ${m[1]}</b><span class="muted">${m[2]}</span></div>`).join("");
-document.getElementById("popular").innerHTML=html;
-document.getElementById("allmarkets").innerHTML=html;
+ document.getElementById("balance").textContent=money(balance);
+ document.getElementById("marketTitle").textContent=category+" Market";
+ document.getElementById("marketRows").innerHTML=markets[category].map((a,i)=>`
+ <tr class="${selected===a?'selected':''}" onclick="choose(${i})">
+ <td>${a.name}<br><span class="muted">${a.symbol}</span></td>
+ <td class="price">${a.price}</td>
+ <td class="${a.change.startsWith('+')?'green':'red'}">${a.change}</td>
+ </tr>`).join("");
+ document.getElementById("selected").textContent=selected.name+" ("+selected.symbol+")";
+ document.getElementById("tradePrice").textContent=selected.price;
+ document.getElementById("tradeValue").textContent="Trade value: "+money(selected.price*(Number(document.getElementById("quantity").value)||0));
+ document.getElementById("positions").innerHTML=positions.length?positions.map(p=>
+ `<p>${p.symbol} · ${p.quantity} units · Entry ${p.entry.toFixed(4)} · ${money(p.quantity*p.entry)}</p>`).join(""):"No open trades yet.";
+ document.getElementById("history").innerHTML=history.length?history.slice().reverse().map(h=>
+ `<p>${h.action} ${h.quantity} ${h.symbol} at ${h.price} · ${h.time}</p>`).join(""):"No trades yet.";
 }
-function show(page){
-["home","markets","trade","wallet"].forEach(p=>document.getElementById(p).hidden=p!==page);
+
+function showMarket(name,button){
+ category=name;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ selected=markets[name][0];
+ render();
 }
-function changeFunds(direction){
-let n=Number(document.getElementById("funds").value);
-if(!n||n<=0)return alert("Enter a valid amount");
-if(direction<0&&n>balance)return alert("Not enough demo funds");
-balance+=n*direction;render();
+
+function choose(i){
+ selected=markets[category][i];
+ render();
 }
-function resetFunds(){balance=10000;render();}
-function trade(side){
-let n=Number(document.getElementById("amount").value);
-if(!n||n<=0)return alert("Enter a valid amount");
-if(side==="buy"&&n>balance)return alert("Insufficient demo balance");
-balance+=side==="buy"?-n:n;
-render();
-document.getElementById("message").textContent=side.toUpperCase()+" demo order completed. Virtual amount: $"+n;
+
+document.getElementById("quantity").addEventListener("input",render);
+
+function trade(action){
+ const qty=Number(document.getElementById("quantity").value);
+ const cost=qty*selected.price;
+ const message=document.getElementById("message");
+
+ if(!Number.isFinite(qty)||qty<=0){
+  message.textContent="Please enter a valid quantity.";
+  return;
+ }
+
+ if(action==="buy"){
+  if(cost>balance){
+   message.textContent="Insufficient demo balance.";
+   return;
+  }
+  balance-=cost;
+  positions.push({symbol:selected.symbol,quantity:qty,entry:selected.price});
+ }else{
+  const index=positions.findIndex(p=>p.symbol===selected.symbol&&p.quantity>=qty);
+  if(index===-1){
+   message.textContent="You do not have enough units of this asset to sell.";
+   return;
+  }
+  const p=positions[index];
+  balance+=qty*selected.price;
+  p.quantity-=qty;
+  if(p.quantity<0.00000001) positions.splice(index,1);
+ }
+
+ history.push({
+  action:action.toUpperCase(),
+  symbol:selected.symbol,
+  quantity:qty,
+  price:selected.price,
+  time:new Date().toLocaleString()
+ });
+ message.textContent="Demo "+action+" order completed successfully!";
+ render();
 }
+
+function resetAccount(){
+ if(!confirm("Reset your demo account and delete trading history?"))return;
+ balance=10000;
+ positions=[];
+ history=[];
+ document.getElementById("message").textContent="Demo account reset.";
+ render();
+}
+
 render();
 </script>
 </body>
