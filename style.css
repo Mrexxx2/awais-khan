@@ -1,0 +1,213 @@
+
+/* NEXORA EXCHANGE - PROFESSIONAL THEME */
+
+:root {
+  --bg: #0b0e11;
+  --surface: #181a20;
+  --surface2: #20242d;
+  --border: #30343d;
+  --text: #f0f3f7;
+  --muted: #848e9c;
+  --yellow: #f0b90b;
+  --blue: #16a6e8;
+  --green: #0ecb81;
+  --red: #f6465d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #181a20;
+  border-bottom: 1px solid var(--border);
+  padding: 17px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--yellow);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 1150px;
+  padding: 18px;
+  margin: auto;
+}
+
+.balance {
+  background: linear-gradient(120deg,#20242d,#173c55);
+  border: 1px solid #344456;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 25px;
+}
+
+.balance h1 {
+  font-size: 30px;
+  margin: 12px 0;
+  color: var(--yellow);
+}
+
+h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.tabs button {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tabs button.active {
+  background: var(--yellow);
+  color: #111;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 13px 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.market {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 9px;
+  transition: .2s;
+}
+
+.market:hover {
+  border-color: var(--yellow);
+  transform: translateY(-2px);
+}
+
+.market small {
+  color: var(--muted);
+}
+
+.price {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+  margin-top: 18px;
+}
+
+input, select {
+  background: #0b0e11;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  margin: 10px 0;
+}
+
+input:focus, select:focus {
+  outline: 1px solid var(--yellow);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.actions button {
+  flex: 1;
+  background: var(--green);
+  color: #08130e;
+}
+
+.actions .sell {
+  background: var(--red);
+  color: white;
+}
+
+.history {
+  color: #c5cbd4;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+footer {
+  color: var(--muted);
+  text-align: center;
+  padding: 30px 15px;
+  font-size: 11px;
+}
+
+@media(max-width:600px) {
+  .container {
+    padding: 12px;
+  }
+
+  header {
+    padding: 15px;
+  }
+
+  .balance {
+    padding: 18px;
+  }
+
+  .balance h1 {
+    font-size: 26px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .market {
+    padding: 15px;
+  }
+
+  .actions button {
+    padding: 13px 8px;
+  }
+}
