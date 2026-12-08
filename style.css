@@ -1,1 +1,136 @@
+/* NEXORA EXCHANGE - PROFESSIONAL DESIGN */
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0e11;
+  color: #eaecef;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #181a20;
+  padding: 18px;
+  border-bottom: 1px solid #2b3139;
+}
+
+.logo {
+  color: #f0b90b;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.tag {
+  color: #848e9c;
+}
+
+.container {
+  padding: 16px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.balance {
+  background: linear-gradient(120deg, #123c65, #164e63);
+  padding: 22px;
+  border-radius: 14px;
+  margin: 18px 0;
+}
+
+.balance h1 {
+  font-size: 32px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tabs button {
+  background: #20252e;
+  color: white;
+}
+
+.tabs button.active {
+  background: #f0b90b;
+  color: #111;
+}
+
+.market {
+  background: #181f2b;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.market small {
+  color: #848e9c;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.panel {
+  background: #151f30;
+  padding: 18px;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  background: #0b1220;
+  color: white;
+  border: 1px solid #303b4d;
+  border-radius: 7px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+  background: #0ecb81;
+  color: #111;
+}
+
+.actions .sell {
+  background: #f6465d;
+  color: white;
+}
+
+.positive {
+  color: #0ecb81;
+}
+
+.negative {
+  color: #f6465d;
+}
+
+.history {
+  color: #aeb8c7;
+  padding: 10px 0;
+}
+
+footer {
+  text-align: center;
+  color: #848e9c;
+  padding: 25px;
+}
