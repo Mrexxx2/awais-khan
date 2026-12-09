@@ -340,38 +340,31 @@ document.addEventListener("DOMContentLoaded", function() {
   </div>
 
   <p id="orderBookStatus"></p>
-</div>
-  
-<div class="pair-selector">
-  <h3>Select Trading Pair</h3>
 
-  <select onchange="changePair(this.value)">
-    <option value="BTCUSDT">BTC / USDT</option>
-    <option value="ETHUSDT">ETH / USDT</option>
-    <option value="SOLUSDT">SOL / USDT</option>
-    <option value="XRPUSDT">XRP / USDT</option>
-  </select>
-</div>
-  
 <div class="trade-panel">
   <h3>Demo Trading</h3>
 
-  <div style="display:flex;gap:10px;">
-    <button style="background:#0ecb81;color:white;padding:12px;border:0;flex:1">
+  <p>Available Balance</p>
+  <h2 id="demoBalance">$10,000.00</h2>
+
+  <input type="number" id="tradeQuantity"
+    placeholder="Enter quantity" step="any" min="0">
+
+  <div style="display:flex;gap:10px;margin-top:15px">
+    <button onclick="executeTrade('BUY')"
+      style="background:#0ecb81;color:white;padding:12px;flex:1">
       BUY
     </button>
 
-    <button style="background:#f6465d;color:white;padding:12px;border:0;flex:1">
+    <button onclick="executeTrade('SELL')"
+      style="background:#f6465d;color:white;padding:12px;flex:1">
       SELL
     </button>
   </div>
 
-  <p>Available Balance: $10,000.00</p>
-
-  <input type="number" placeholder="Enter Quantity">
-
-  <p>Trading Mode: Demo</p>
+  <p id="tradeMessage">Demo trading mode</p>
 </div>
+  
   
 </body>
 </html>
