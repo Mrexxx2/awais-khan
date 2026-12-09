@@ -281,5 +281,77 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
   
+<script>
+const demoPrices = {
+  BTCUSDT: 90000,
+  ETHUSDT: 3000,
+  SOLUSDT: 140,
+  XRPUSDT: 2
+};
+
+function changePair(pair) {
+  const price = demoPrices[pair];
+
+  const buyOrders = document.getElementById("buyOrders");
+  const sellOrders = document.getElementById("sellOrders");
+  const status = document.getElementById("orderBookStatus");
+
+  if (!buyOrders || !sellOrders || !status) return;
+
+  buyOrders.innerHTML = "";
+  sellOrders.innerHTML = "";
+
+  for (let i = 1; i <= 5; i++) {
+    const buyPrice = price * (1 - i * 0.0005);
+    const sellPrice = price * (1 + i * 0.0005);
+    const quantity = (0.1 * i).toFixed(3);
+
+    buyOrders.innerHTML +=
+      `<p style="color:#0ecb81;font-size:13px">
+      ${buyPrice.toFixed(4)} <small>${quantity}</small></p>`;
+
+    sellOrders.innerHTML +=
+      `<p style="color:#f6465d;font-size:13px">
+      ${sellPrice.toFixed(4)} <small>${quantity}</small></p>`;
+  }
+
+  status.textContent =
+    pair + " | Illustrative demo orders — not live exchange data";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  changePair("BTCUSDT");
+});
+</script>
+
+<div class="order-book">
+  <h3>Order Book</h3>
+
+  <div class="order-columns">
+    <div>
+      <h4 style="color:#0ecb81">Buy Orders</h4>
+      <div id="buyOrders"></div>
+    </div>
+
+    <div>
+      <h4 style="color:#f6465d">Sell Orders</h4>
+      <div id="sellOrders"></div>
+    </div>
+  </div>
+
+  <p id="orderBookStatus"></p>
+</div>
+  
+<div class="pair-selector">
+  <h3>Select Trading Pair</h3>
+
+  <select onchange="changePair(this.value)">
+    <option value="BTCUSDT">BTC / USDT</option>
+    <option value="ETHUSDT">ETH / USDT</option>
+    <option value="SOLUSDT">SOL / USDT</option>
+    <option value="XRPUSDT">XRP / USDT</option>
+  </select>
+</div>
+  
 </body>
 </html>
